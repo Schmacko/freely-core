@@ -36,7 +36,7 @@ The earlier PR #8 full-CI run [46268895927](https://github.com/Schmacko/freely-b
 
 ### PR #28 — production evidence validator
 
-[PR #28](https://github.com/Schmacko/freely-bitcoin-core./pull/28) head: 68e6f0002c765a5600fa5a244f6a3b4a28081fe8; 5 commits ahead / 0 behind default master.
+[PR #28](https://github.com/Schmacko/freely-bitcoin-core./pull/28) head: 5b541058d7dbe3affe987b146bc38c0546905c2c; 7 commits ahead / 0 behind default master.
 
 The default branch contained contrib/freely/test_check_production_readiness.py, but the validator module and its referenced production-readiness.json ledger were absent at that exact base. The new PR supplies:
 
@@ -45,11 +45,11 @@ The default branch contained contrib/freely/test_check_production_readiness.py, 
 - contrib/freely/test_production_readiness_hardening.py: malformed-input regression tests for IDs, statuses, evidence types, boolean values, invalid URLs and final-gate protections.
 - .github/workflows/freely-production-readiness.yml: Python 3.12 unit tests plus default-ledger validation.
 
-Every PASS must carry successful workflow evidence tied to the exact release-candidate SHA, named tests/reviewer/date and zero open findings. G0 requires explicit owner approvals. G8 requires independent-audit evidence and a separate launch-authorization flag. The validator does not change statuses or launch/deploy anything.
+Every PASS must record internally consistent evidence tied to the exact release-candidate SHA, named tests/reviewer/date and zero open findings. The validator checks URL shape and declared fields but does not remotely verify the GitHub run, its commit or logs; a reviewer must independently inspect the linked run. G0 requires explicit owner approvals. G8 requires independent-audit evidence and a separate launch-authorization flag. The validator does not change statuses or launch/deploy anything.
 
 Initial exact-head runs are queued:
-- [Full CI, 46275844645](https://github.com/Schmacko/freely-bitcoin-core./actions/runs/46275844645).
-- [Evidence validator, 46275844848](https://github.com/Schmacko/freely-bitcoin-core./actions/runs/46275844848).
+- [Full CI, 46276812841](https://github.com/Schmacko/freely-bitcoin-core./actions/runs/46276812841).
+- [Evidence validator, 46276812908](https://github.com/Schmacko/freely-bitcoin-core./actions/runs/46276812908).
 
 No PR #28 test result is claimed yet.
 
@@ -75,7 +75,7 @@ Estimates are branch-scope completion, not CI or release-readiness scores. PR #8
 | #25 | freely/private-node-integration-squashed-20261126 | e46167bc48b2037fe8e368e7c64ce2ec5bdbb830 | 85% | Open draft; based on #22 |
 | #26 | freely/issuance-consensus-binding-20261126 | a3a3042b2bbe7d33ff6f67004175dbe9a75f171b | 85% | Open draft; based on #25 |
 | #27 | freely/core-chain-implementation-reconciled-20261129 | 907effb8be44b092d41a162acce008c3570d153e | 87% | Open draft; focused exact-head passes |
-| #28 | freely/production-readiness-evidence-validator-20261129 | 68e6f0002c765a5600fa5a244f6a3b4a28081fe8 | 85% | Open draft; new validator, CI queued |
+| #28 | freely/production-readiness-evidence-validator-20261129 | 5b541058d7dbe3affe987b146bc38c0546905c2c | 85% | Open draft; new validator, CI queued |
 
 ### Branch averages
 
@@ -150,8 +150,15 @@ Normal production startup remains fail-closed. No production genesis activation,
 ## Next actions
 
 1. Complete PR #27 full CI and ancestor replay on exact head 907effb8be44b092d41a162acce008c3570d153e.
-2. Run PR #28's Python validator/hardening tests and full CI on exact head 68e6f0002c765a5600fa5a244f6a3b4a28081fe8; inspect any failure logs and fix the validator before considering merge.
+2. Run PR #28's Python validator/hardening tests and full CI on exact head 5b541058d7dbe3affe987b146bc38c0546905c2c; inspect any failure logs and fix the validator before considering merge.
 3. Reconcile PR #17 and #11 onto PR #27, preserving unique genesis/network and wallet/node work.
 4. Port PR #22 candidate-parameter/retarget work onto the reconciled PR #17 chain; then revalidate #18, #25 and #26 in dependency order.
 5. Finish/retry incomplete PR #25 MSan/fuzz and the full CI runs for #4, #5, #6, #10 and #12.
 6. Keep production activation and launch separate from code readiness; final derived genesis commitment and launch approval remain explicit gates.
+
+
+### Validator evidence boundary — 29 November 2026, 15:11 UTC
+
+PR #28 was hardened after review: workflow URLs must now be canonical HTTPS GitHub Actions run paths on github.com; schema_version must be an actual integer (not a boolean or float); and the hardening tests cover non-GitHub hosts and non-run URLs. Exact branch head is 5b541058d7dbe3affe987b146bc38c0546905c2c, 7 commits ahead / 0 behind master. Full CI 46276812841 has 25 jobs queued; focused evidence-validator run 46276812908 has one job queued. No test result is claimed.
+
+The validator is deliberately offline: it checks ledger shape and internal consistency only. It does not remotely verify the referenced workflow run, commit or logs; a reviewer must independently verify those external facts.
