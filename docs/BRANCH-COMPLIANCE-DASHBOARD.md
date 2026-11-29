@@ -934,7 +934,7 @@ Detailed report: [ENGINEERING-UPDATE-2026-11-28-1333-UTC.md](ENGINEERING-UPDATE-
 
 Detailed report: [ENGINEERING-UPDATE-2026-11-29-1345-UTC.md](ENGINEERING-UPDATE-2026-11-29-1345-UTC.md).
 
-- PR #27 is the clean, two-commit chain-selector/fail-closed replacement based on integration head `40fda3525a323098e76b36a9f33a05a0b02f21e3`. Workflow syntax defects were corrected in exact head `135e921427e2d845cabeef6abaf37ce38ad55df2`; full CI `46269502792` and both focused C++ workflows are pending/in progress.
+- PR #27 is the clean, three-commit chain-selector/fail-closed replacement based on integration head `40fda3525a323098e76b36a9f33a05a0b02f21e3`. Workflow syntax defects were corrected in exact head `135e921427e2d845cabeef6abaf37ce38ad55df2`; full CI `46269502792` and both focused C++ workflows are pending/in progress.
 - PR #10 executable modes were restored for three CI helper files in commit `e92a5306c791e6029ab49f2f53d1acf8c577aef4`. Its fresh full CI `46269911387` and focused preflight `46269911688` are running/queued.
 - PR #26 exact head `a3a3042b2bbe7d33ff6f67004175dbe9a75f171b` full CI `46150590448` passed 29/29. PR #25 remains 28/29 with MSan/fuzz cancelled.
 - PR #22 and #18 each have 29/29 full CI passes but remain dependent on PR #17. PR #11 and #17 have 28/29 with ancestor replay skipped. PR #6 has an ancestor replay conflict and two cancelled jobs.
