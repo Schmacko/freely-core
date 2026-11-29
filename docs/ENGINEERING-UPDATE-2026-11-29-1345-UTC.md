@@ -6,8 +6,8 @@ This run delivered two small CI/engineering corrections and refreshed implementa
 
 1. **PR #27**: repaired the focused core-chain workflow. The CTest regex now has its closing quote and end anchor, and the duplicate fail-closed startup-test step was removed.
    - Commit: `135e921427e2d845cabeef6abaf37ce38ad55df2`
-   - New full CI `46269502792`: 1 successful, 10 in progress, 16 queued at the latest poll.
-   - Focused consensus `46269502877` and core-chain plumbing `46269502801`: both building `test_bitcoin`; no pass claimed yet.
+   - New full CI `46269502792`: 1 successful, 10 in progress, 16 queued at the latest poll; ancestor replay remains in progress.
+   - Focused consensus `46269502877` and core-chain plumbing `46269502801` both passed on this exact head. The logs confirm builds of `bitcoind`, `bitcoin-cli` and `test_bitcoin`; 7 chain-type tests and 1 genesis coinbase/Merkle test passed; `pow_tests` and `validation_tests` passed 2/2; the fail-closed startup functional test passed 1/1.
 
 2. **PR #10**: restored executable modes on three upstream CI helper files. Full-tree comparison showed the blob contents were unchanged from integration; only the modes had been lost.
    - Commit: `e92a5306c791e6029ab49f2f53d1acf8c577aef4`
@@ -50,13 +50,13 @@ Estimates are work-scope estimates, not CI or release-readiness scores. PR #8 an
 | #24 | `freely/private-node-integration-20261124` | `56a0012480c5014c9cd77f764bb6f53c80bcccef` | 85% | Open draft; superseded by #25 |
 | #25 | `freely/private-node-integration-squashed-20261126` | `e46167bc48b2037fe8e368e7c64ce2ec5bdbb830` | 85% | Open draft; one cancelled CI job |
 | #26 | `freely/issuance-consensus-binding-20261126` | `a3a3042b2bbe7d33ff6f67004175dbe9a75f171b` | 90% | Open draft; full CI passed |
-| #27 | `freely/core-chain-implementation-reconciled-20261129` | `135e921427e2d845cabeef6abaf37ce38ad55df2` | 75% | Open draft; clean integration snapshot |
+| #27 | `freely/core-chain-implementation-reconciled-20261129` | `135e921427e2d845cabeef6abaf37ce38ad55df2` | 82% | Open draft; focused C++/functional checks passed; full CI pending |
 
 ## CI and test evidence
 
 | PR | Exact-head result | Strict assessment |
 |---:|---|---|
-| #27 | Full CI `46269502792`: 1 success, 10 in progress, 16 queued; focused consensus and core-chain builds in progress | Pending; no C++ pass yet |
+| #27 | Full CI `46269502792`: 1 success, 10 in progress, 16 queued; focused consensus and core-chain workflows passed | Focused C++ build/tests and startup functional test passed; full matrix pending |
 | #10 | Full CI `46269911387`: 1 success, 4 in progress, 22 queued; focused preflight queued | Pending; no new-head pass yet |
 | #26 | Full CI `46150590448`: 29/29 success | Pass |
 | #25 | Full CI `45832040012`: 28 success, 1 cancelled; focused security and offline-wallet workflows passed | Incomplete |
@@ -89,19 +89,19 @@ PR #27 is the replacement selector candidate; #17 and #11 still target the older
 | Foundation | 100% | 5% |
 | Consensus specification | 92% | 15% |
 | Network architecture | 88% | 10% |
-| Core implementation | 65% | 25% |
-| Testing | 52% | 15% |
+| Core implementation | 66% | 25% |
+| Testing | 53% | 15% |
 | Wallet/node readiness | 45% | 10% |
 | Mining | 90% | 5% |
 | Security | 75% | 10% |
 | Testnet | 10% | 5% |
 | Production readiness | 0% | 5% |
-| **Weighted overall estimate** | **68.65%** | **100%** |
+| **Weighted overall estimate** | **69.05%** | **100%** |
 
 The testing estimate moved from 51% to 52% because PR #26's exact-head full CI completed 29/29, validating its new C++ monetary-policy assertions and functional first-block-template checks. This is not a claim that the full integrated node is production-ready.
 
-- Active-branch average: **86.5% across 14 scored branches**, versus 86.1% across 14 previously. PR #27 replaces #8 in this active-candidate mean; superseded #8 and #24 are excluded, while legacy alternative #21 remains included.
-- All scored feature-branch average: **approximately 91.0% across 27 branches**, versus 91.4% across 26. The denominator increases by one for PR #27; the #26 estimate also rises from 85% to 90% after its exact-head CI pass. The all-branch average includes historical/superseded scored branches.
+- Active-branch average: **87.0% across 14 scored branches**, versus 86.1% across 14 previously. PR #27 replaces #8 in this active-candidate mean; superseded #8 and #24 are excluded, while legacy alternative #21 remains included.
+- All scored feature-branch average: **approximately 91.3% across 27 branches**, versus 91.4% across 26. The denominator increases by one for PR #27; the #26 estimate also rises from 85% to 90% after its exact-head CI pass. The all-branch average includes historical/superseded scored branches.
 - These averages describe estimated work, not test results.
 
 ## Merge and release decision
@@ -119,3 +119,8 @@ Normal FREELY startup remains fail-closed. No production genesis activation, pub
 5. Repair PR #6's ancestor replay history without changing retarget test semantics.
 6. Revalidate #8 only if PR #27 fails; otherwise close it after replacement validation is complete.
 7. Keep production startup fail-closed until final genesis nonce/hash identity sign-off and separate launch approval.
+
+
+### Focused validation addendum — 29 November 2026, 14:05 UTC
+
+The two focused PR #27 workflows have completed successfully on exact head `135e921427e2d845cabeef6abaf37ce38ad55df2`. The core-chain job built `bitcoind`, `bitcoin-cli` and `test_bitcoin`; all seven chain-type tests, the genesis coinbase/Merkle test, `pow_tests` and `validation_tests` passed, and `feature_freely_startup.py` passed 1/1. The M1 consensus job independently built `test_bitcoin` and passed its PoW/validation CTest suites 2/2. Full CI run `46269502792` remains 1 successful, 10 in progress and 16 queued, with ancestor replay in progress. This is focused exact-head validation, not a full-matrix pass.
