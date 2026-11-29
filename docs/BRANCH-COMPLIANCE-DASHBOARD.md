@@ -940,5 +940,10 @@ Detailed report: [ENGINEERING-UPDATE-2026-11-29-1345-UTC.md](ENGINEERING-UPDATE-
 - PR #22 and #18 each have 29/29 full CI passes but remain dependent on PR #17. PR #11 and #17 have 28/29 with ancestor replay skipped. PR #6 has an ancestor replay conflict and two cancelled jobs.
 - PR #8 full CI `46268895927` has 18 failures, including ancestor replay conflicts and three executable-mode lint failures; PR #27 supersedes this history. PR #24 remains superseded by #25.
 - Updated PR descriptions with exact-head evidence for #4–#8, #10–#12, #17–#18, #22 and #25–#27. No unresolved inline review threads were returned for inspected open PRs.
-- Weighted estimate: **68.65%** (testing 52%); active-branch mean **86.5% across 14** (replacing superseded #8 with #27; #24 excluded); all scored feature-branch mean **about 91.0% across 27**. These are estimates, not validation scores.
+- Weighted estimate: **69.05%** (core implementation 66%, testing 53%); active-branch mean **87.0% across 14** (replacing superseded #8 with #27; #24 excluded); all scored feature-branch mean **about 91.3% across 27**. These are estimates, not validation scores.
 - No merge or production activation occurred. Normal startup remains fail-closed; final genesis identity sign-off and separate launch approval remain required.
+
+
+### Focused validation addendum — 29 November 2026, 14:05 UTC
+
+PR #27 exact head `135e921427e2d845cabeef6abaf37ce38ad55df2` has passed its focused C++ and functional checks: `bitcoind`, `bitcoin-cli` and `test_bitcoin` built; all 7 chain-type tests, 1 genesis transaction/Merkle test, `pow_tests` and `validation_tests` 2/2, and the fail-closed startup functional test 1/1. Full CI remains pending (1 success, 10 in progress, 16 queued). Weighted work estimate is now 69.05%; no merge is authorized by the focused pass alone.
