@@ -947,3 +947,8 @@ Detailed report: [ENGINEERING-UPDATE-2026-11-29-1345-UTC.md](ENGINEERING-UPDATE-
 ### Focused validation addendum — 29 November 2026, 14:05 UTC
 
 PR #27 exact head `135e921427e2d845cabeef6abaf37ce38ad55df2` has passed its focused C++ and functional checks: `bitcoind`, `bitcoin-cli` and `test_bitcoin` built; all 7 chain-type tests, 1 genesis transaction/Merkle test, `pow_tests` and `validation_tests` 2/2, and the fail-closed startup functional test 1/1. Full CI remains pending (1 success, 10 in progress, 16 queued). Weighted work estimate is now 69.05%; no merge is authorized by the focused pass alone.
+
+
+### CI pulse — 29 November 2026, 14:08 UTC
+
+PR #10 exact head `e92a5306c791e6029ab49f2f53d1acf8c577aef4`: full CI `46269911387` has 1 successful job, 6 in progress and 20 queued; no failures at this poll. Focused network preflight `46269911688` remains queued. PR #27 full CI `46269502792` remains 1 successful, 10 in progress and 16 queued, with no failures; both focused C++/functional workflows are passed as detailed above.
