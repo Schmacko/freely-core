@@ -124,3 +124,8 @@ Normal FREELY startup remains fail-closed. No production genesis activation, pub
 ### Focused validation addendum — 29 November 2026, 14:05 UTC
 
 The two focused PR #27 workflows have completed successfully on exact head `135e921427e2d845cabeef6abaf37ce38ad55df2`. The core-chain job built `bitcoind`, `bitcoin-cli` and `test_bitcoin`; all seven chain-type tests, the genesis coinbase/Merkle test, `pow_tests` and `validation_tests` passed, and `feature_freely_startup.py` passed 1/1. The M1 consensus job independently built `test_bitcoin` and passed its PoW/validation CTest suites 2/2. Full CI run `46269502792` remains 1 successful, 10 in progress and 16 queued, with ancestor replay in progress. This is focused exact-head validation, not a full-matrix pass.
+
+
+### CI pulse — 29 November 2026, 14:08 UTC
+
+PR #10 exact head `e92a5306c791e6029ab49f2f53d1acf8c577aef4`: full CI `46269911387` has 1 successful job, 6 in progress and 20 queued; no failures at this poll. Focused network preflight `46269911688` remains queued. PR #27 full CI `46269502792` remains 1 successful, 10 in progress and 16 queued, with no failures; both focused C++/functional workflows are passed as detailed above.
