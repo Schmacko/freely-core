@@ -952,3 +952,91 @@ PR #27 exact head `135e921427e2d845cabeef6abaf37ce38ad55df2` has passed its focu
 ### CI pulse — 29 November 2026, 14:08 UTC
 
 PR #10 exact head `e92a5306c791e6029ab49f2f53d1acf8c577aef4`: full CI `46269911387` has 1 successful job, 6 in progress and 20 queued; no failures at this poll. Focused network preflight `46269911688` remains queued. PR #27 full CI `46269502792` remains 1 successful, 10 in progress and 16 queued, with no failures; both focused C++/functional workflows are passed as detailed above.
+
+
+---
+
+## Live engineering refresh — 29 November 2026, 14:31 UTC
+
+### Repository heads and integration
+
+- `Schmacko/freely-core`: default `main` at `710c05b84f7551d00b1316eedb6d11ca077e7f1f`.
+- `Schmacko/freely-bitcoin-core.`: default `master` at `498b598cf27317b7306a859ce82b0571a0f9e348`.
+- Integration branch `freely/upstream-v32.1`: `40fda3525a323098e76b36a9f33a05a0b02f21e3`; PR #23 merged here, not into default `master`.
+- PR #1 is also merged into the dedicated integration lineage, not into default `master`.
+- Coordination branch `m1-consensus-design`: `69d747a449e2cc1cb4bcf4ace08add98bfb568b2`, 50 commits ahead / 0 behind `main`.
+- The implementation repository has 46 `freely/*` refs: 45 feature refs plus the pinned integration baseline. Eighteen retained/snapshot feature refs are unscored.
+
+### Every currently open PR branch
+
+| PR | Branch | Exact head | Estimated scope completion | State / role |
+|---:|---|---|---:|---|
+| freely-core #2 | `m1-consensus-design` | `69d747a449e2cc1cb4bcf4ace08add98bfb568b2` | 85% | Open draft; coordination/docs |
+| #4 | `freely/pow-difficulty-audit` | `e0c3522419bf7905dd802f350d8270660ae4e82d` | 90% | Open draft; PoW source audit |
+| #5 | `freely/retarget-policy` | `f5ad94f7bdb177968fba20ccdf022d751bca879c` | 95% | Open draft; approved retarget policy |
+| #6 | `freely/retarget-test-vectors` | `00c6afec352aa1c3460432a28404391b48cce6d7` | 90% | Open draft; retarget/BIP94 vectors |
+| #8 | `freely/core-chain-implementation` | `2707d09686003dcc1eb78d9644fd853a0a388dae` | 75% | Open draft; superseded legacy parent, do not merge |
+| #10 | `freely/network-safety-preflight` | `e92a5306c791e6029ab49f2f53d1acf8c577aef4` | 75% | Open draft; network safety |
+| #11 | `freely/wallet-node-readiness` | `86aeb0676c3bfd81fb896177cf3baedf0a558cad` | 70% | Open draft; requires selector-base reconciliation |
+| #12 | `freely/reconciled-docs` | `cd47630fb268082cb450bc996a72983c3bc6dc4b` | 95% | Open draft; consolidated spec/docs |
+| #17 | `freely/genesis-and-network-code` | `8a567e0f11a3405d62f52b4b3a7c89869f1d5ec3` | 85% | Open draft; requires selector-base reconciliation |
+| #18 | `freely/genesis-miner-implementation` | `8e81ea9fbf9c0b079bad1d14e8383cd36a4912b5` | 95% | Open draft; depends on #17 |
+| #21 | `freely/private-node-startup` | `8423e716103ca6e64373f97e4763e8c62f447d71` | 89% | Open draft; older alternative lineage |
+| #22 | `freely/chainparams-reconciled-20261122` | `87e494b444889ae5aacd6b35fdd2313ed115115e` | 92% | Open, not draft; depends on #17 |
+| #24 | `freely/private-node-integration-20261124` | `56a0012480c5014c9cd77f764bb6f53c80bcccef` | 85% | Open draft; superseded by #25 |
+| #25 | `freely/private-node-integration-squashed-20261126` | `e46167bc48b2037fe8e368e7c64ce2ec5bdbb830` | 85% | Open draft; depends on #22 |
+| #26 | `freely/issuance-consensus-binding-20261126` | `a3a3042b2bbe7d33ff6f67004175dbe9a75f171b` | 85% | Open draft; depends on #25 |
+| #27 | `freely/core-chain-implementation-reconciled-20261129` | `907effb8be44b092d41a162acce008c3570d153e` | 87% | Open draft; clean selector replacement |
+
+PR #8 is retained because #11 and #17 still descend from its old branch; it is not the selected merge candidate. PR #24 is superseded by #25. PR #21 is an older alternative and is retained for auditability.
+
+### Completion metrics
+
+| Phase | Estimate | Weight |
+|---|---:|---:|
+| Foundation | 100% | 5% |
+| Consensus specification | 92% | 15% |
+| Network architecture | 88% | 10% |
+| Core implementation | 66% | 25% |
+| Testing | 53% | 15% |
+| Wallet/node readiness | 45% | 10% |
+| Mining | 90% | 5% |
+| Security | 75% | 10% |
+| Testnet | 10% | 5% |
+| Production readiness | 0% | 5% |
+| **Weighted overall estimate** | **69.05%** | **100%** |
+
+- Active-PR branch mean: **87.0% across 14 scored branches**. Includes coordination PR #2 and older alternative PR #21; replaces superseded #8 with #27 and excludes superseded #24.
+- All scored feature-branch mean: **approximately 91.3% across 27 branches**. The denominator increased from 26 to 27 because #27 is a new scored feature branch. Eighteen of the 45 feature refs are unscored.
+- Compared with the 28 November report: weighted estimate 68.50% → 69.05%; active-branch mean 86.1% → 87.0% (14 branches); all-scored mean 91.4%/26 → approximately 91.3%/27.
+- These percentages measure estimated scope completion, not verified compilation, tests, security, merge or production readiness.
+
+### Exact-head CI and test evidence
+
+- **PR #27, head `907effb8be44b092d41a162acce008c3570d153e`:** full CI `46272515586` had 3 jobs in progress and 22 queued in the latest returned job page, with no failures reported; M1 `46272515343` and core-chain `46272515391` were in progress. The previous head `135e921427e2d845cabeef6abaf37ce38ad55df2` passed focused C++/functional checks (`bitcoind`, `bitcoin-cli`, `test_bitcoin` built; 7 chain-type cases; 1 genesis coinbase/Merkle case; `pow_tests` and `validation_tests` 2/2; startup functional test 1/1). The current head includes a test-isolation fix and must be revalidated; the previous-head pass is not current-head evidence.
+- **PR #26:** full CI `46150590448` passed 29/29 on exact head `a3a3042b2bbe7d33ff6f67004175dbe9a75f171b`, including ancestor replay.
+- **PR #25:** focused private-node security `45832040167` and offline-wallet `45832039994` passed; full CI `45832040012` had 28 successful jobs and one cancelled MSan/fuzz job.
+- **PR #22:** full CI `45413263894` passed 29/29; focused core-chain workflow `45413263918` passed. It remains dependent on #17.
+- **PR #18:** full CI `45204040649` passed 29/29; focused genesis verification `45204041280` passed. It remains dependent on #17.
+- **PR #17:** full CI `45028325268` had 28/29 jobs, with ancestor replay skipped; focused core-chain workflow `45028325235` passed. A skipped job is not a full-matrix pass.
+- **PR #11:** full CI `45028317116` had 28/29 jobs, with ancestor replay skipped; focused wallet/node workflow `45028317103` passed. A skipped job is not a full-matrix pass.
+- **PR #10:** focused network-safety preflight `46269911688` passed; full CI `46269911387` had 4 successful, 11 in progress and 12 queued jobs at the latest poll.
+- **PR #6:** focused M1 `46151958664` and retarget `46151958757` passed; full CI `46151958684` failed ancestor replay on a content conflict in `ci/test/03_test_script.sh`, with MSan/fuzz and Alpine cancelled.
+- **PR #8:** full CI `46268895927` had 18 failures. Logs show ancestor-replay conflicts in three CI helper files and three executable-mode lint failures. PR #27 replaces this history.
+- **PR #4:** new documentation-correction head `e0c3522419bf7905dd802f350d8270660ae4e82d`, full CI `46273003079` queued.
+- **PR #5:** new documentation-correction head `f5ad94f7bdb177968fba20ccdf022d751bca879c`, full CI `46273006186` queued.
+- **PR #12:** new decision-register head `cd47630fb268082cb450bc996a72983c3bc6dc4b`, full CI `46273001000` and focused specification checks `46273000971` queued. Prior head had full CI `46152253184` 29/29 and focused spec checks `46152253220` passed; those runs do not validate the new documentation commit.
+
+### Review, mergeability and dependency status
+
+- No review threads or submitted reviews were returned for the inspected open PRs, including PR #2 and #4–#27.
+- GitHub reports the inspected open PRs mergeable; this does not remove branch-dependency or CI gates.
+- Relative to PR #27, PR #17 and PR #11 are each **2 commits ahead / 4 behind, diverged**. PR #22 is **6 ahead / 4 behind, diverged**. Preserve their unique work and selectively reconcile only after PR #27 full CI is green.
+- Dependency order remains #27 → #17 → #22 → #25 → #26, with #11 also requiring #27 and #18 depending on #17.
+- No PR was merged in this refresh. PR #4/#5/#12 documentation commits require fresh CI. PR #26's green matrix does not resolve its upstream dependency chain.
+
+### Approved protocol baseline and safety boundary
+
+The owner approved all four baseline protocol proposal areas on 18 November 2026. The documentation now records the approved SHA-256d PoW limit `00000000ffffffffffffffffffffffffffffffffffffffffffffffffffffffff`, genesis `nBits=0x1d00ffff`, 600-second spacing, 2,016-block/1,209,600-second retarget, ¼×–4× clamp, production minimum-difficulty disabled, no-retargeting disabled, BIP94 from genesis, network identity and script-activation baseline. Approval authorizes implementation and verification only. The derived genesis nonce and final block hash remain candidate outputs pending explicit owner sign-off; production activation remains separately gated.
+
+Normal FREELY startup remains fail-closed. No production genesis activation, public testnet/mainnet launch, DNS seeds, public RPC/P2P exposure, mining deployment, paid infrastructure or public network exposure occurred.
