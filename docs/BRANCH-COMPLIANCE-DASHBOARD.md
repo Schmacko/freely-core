@@ -928,3 +928,17 @@ Detailed report: [ENGINEERING-UPDATE-2026-11-28-1333-UTC.md](ENGINEERING-UPDATE-
 - PR #4 full CI [46151185805](https://github.com/Schmacko/freely-bitcoin-core./actions/runs/46151185805): 1 successful, 2 in progress, 24 queued; PR #5 [46151193651](https://github.com/Schmacko/freely-bitcoin-core./actions/runs/46151193651): 25 queued.
 - PR #6 full CI [46151958684](https://github.com/Schmacko/freely-bitcoin-core./actions/runs/46151958684): 1 successful, 1 in progress, 25 queued; focused retarget and M1 workflows remain queued.
 - PR #8 full CI [46152964192](https://github.com/Schmacko/freely-bitcoin-core./actions/runs/46152964192) and focused consensus [46152964218](https://github.com/Schmacko/freely-bitcoin-core./actions/runs/46152964218): queued.
+
+
+## Live engineering refresh — 29 November 2026, 13:45 UTC
+
+Detailed report: [ENGINEERING-UPDATE-2026-11-29-1345-UTC.md](ENGINEERING-UPDATE-2026-11-29-1345-UTC.md).
+
+- PR #27 is the clean, two-commit chain-selector/fail-closed replacement based on integration head `40fda3525a323098e76b36a9f33a05a0b02f21e3`. Workflow syntax defects were corrected in exact head `135e921427e2d845cabeef6abaf37ce38ad55df2`; full CI `46269502792` and both focused C++ workflows are pending/in progress.
+- PR #10 executable modes were restored for three CI helper files in commit `e92a5306c791e6029ab49f2f53d1acf8c577aef4`. Its fresh full CI `46269911387` and focused preflight `46269911688` are running/queued.
+- PR #26 exact head `a3a3042b2bbe7d33ff6f67004175dbe9a75f171b` full CI `46150590448` passed 29/29. PR #25 remains 28/29 with MSan/fuzz cancelled.
+- PR #22 and #18 each have 29/29 full CI passes but remain dependent on PR #17. PR #11 and #17 have 28/29 with ancestor replay skipped. PR #6 has an ancestor replay conflict and two cancelled jobs.
+- PR #8 full CI `46268895927` has 18 failures, including ancestor replay conflicts and three executable-mode lint failures; PR #27 supersedes this history. PR #24 remains superseded by #25.
+- Updated PR descriptions with exact-head evidence for #4–#8, #10–#12, #17–#18, #22 and #25–#27. No unresolved inline review threads were returned for inspected open PRs.
+- Weighted estimate: **68.65%** (testing 52%); active-branch mean **86.5% across 14** (replacing superseded #8 with #27; #24 excluded); all scored feature-branch mean **about 91.0% across 27**. These are estimates, not validation scores.
+- No merge or production activation occurred. Normal startup remains fail-closed; final genesis identity sign-off and separate launch approval remain required.
