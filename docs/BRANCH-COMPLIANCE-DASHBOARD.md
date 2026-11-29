@@ -1058,8 +1058,8 @@ This section supersedes earlier CI, branch-head and metric snapshots above.
 
 ### Latest implementation work
 
-- PR #27 head 907effb8be44b092d41a162acce008c3570d153e is 4 commits ahead / 0 behind integration. Exact-head M1 run 46272515343 and core-chain plumbing run 46272515391 passed. The core-chain job built test_bitcoin, passed all 7 chain-type tests and the genesis coinbase/Merkle test, passed pow_tests and validation_tests 2/2, and passed feature_freely_startup.py 1/1. Full CI 46272515586 has 2 successful, 3 in progress and 22 queued; ancestor replay remains queued.
-- PR #28 head 68e6f0002c765a5600fa5a244f6a3b4a28081fe8 adds the production evidence validator, a nine-gate NOT_STARTED ledger, malformed-input tests and a Python 3.12 workflow. Full CI 46275844645 and focused validator workflow 46275844848 are queued; no test pass is claimed.
+- PR #27 head 907effb8be44b092d41a162acce008c3570d153e is 4 commits ahead / 0 behind integration. Exact-head M1 run 46272515343 and core-chain plumbing run 46272515391 passed. The core-chain job built test_bitcoin, passed all 7 chain-type tests and the genesis coinbase/Merkle test, passed pow_tests and validation_tests 2/2, and passed feature_freely_startup.py 1/1. Full CI 46272515586 has 3 successful, 5 in progress and 19 queued; ancestor replay remains queued.
+- PR #28 head 5b541058d7dbe3affe987b146bc38c0546905c2c adds the production evidence validator, a nine-gate NOT_STARTED ledger, malformed-input tests and a Python 3.12 workflow. Full CI 46276812841 and focused validator workflow 46276812908 are queued; no test pass is claimed.
 - PR #8 full CI 46268895927 has 18 failures. Job logs confirm ancestor-replay content conflicts in .github/ci-test-each-commit-exec.py, .github/workflows/ci.yml and ci/test/03_test_script.sh, plus executable-mode permission failure on 03_test_script.sh. PR #27 is the clean replacement; do not merge PR #8.
 
 ### Current active PR branches
@@ -1082,14 +1082,14 @@ This section supersedes earlier CI, branch-head and metric snapshots above.
 | #25 | freely/private-node-integration-squashed-20261126 | e46167bc48b2037fe8e368e7c64ce2ec5bdbb830 | 85% | Open draft; based on #22 |
 | #26 | freely/issuance-consensus-binding-20261126 | a3a3042b2bbe7d33ff6f67004175dbe9a75f171b | 85% | Open draft; based on #25 |
 | #27 | freely/core-chain-implementation-reconciled-20261129 | 907effb8be44b092d41a162acce008c3570d153e | 87% | Open draft; focused exact-head passes |
-| #28 | freely/production-readiness-evidence-validator-20261129 | 68e6f0002c765a5600fa5a244f6a3b4a28081fe8 | 85% | Open draft; validator CI queued |
+| #28 | freely/production-readiness-evidence-validator-20261129 | 5b541058d7dbe3affe987b146bc38c0546905c2c | 85% | Open draft; validator CI queued |
 
 PR #8 is superseded by #27 and PR #24 by #25; both remain open for traceability and are excluded from the active-branch mean.
 
 ### Exact CI evidence
 
 - PR #27: M1 46272515343 success; core-chain 46272515391 success; full CI 46272515586 incomplete (2 success, 3 in progress, 22 queued).
-- PR #28: full CI 46275844645 queued; evidence-validator workflow 46275844848 queued.
+- PR #28: full CI 46276812841 queued; evidence-validator workflow 46276812908 queued.
 - PR #26: full CI 46150590448 passed 29/29 on exact head.
 - PR #25: private-node security 45832040167 and offline-wallet 45832039994 passed; full CI 45832040012 was cancelled (28 successful, one cancelled).
 - PR #22: full CI 45413263894 passed 29/29 and focused core-chain passed, but branch dependency is stale.
@@ -1150,8 +1150,17 @@ Detailed report: [ENGINEERING-UPDATE-2026-11-29-1506-UTC.md](ENGINEERING-UPDATE-
 ### Next actions
 
 1. Complete PR #27 full CI and ancestor replay on exact head 907effb8be44b092d41a162acce008c3570d153e.
-2. Run PR #28 Python validator/hardening tests and full CI on exact head 68e6f0002c765a5600fa5a244f6a3b4a28081fe8; inspect and fix any failures.
+2. Run PR #28 Python validator/hardening tests and full CI on exact head 5b541058d7dbe3affe987b146bc38c0546905c2c; inspect and fix any failures.
 3. Reconcile PR #17 and #11 onto PR #27, preserving unique genesis/network and wallet/node work.
 4. Port PR #22 candidate-parameter/retarget work onto the reconciled PR #17 chain; then revalidate #18, #25 and #26 in dependency order.
 5. Finish/retry incomplete PR #25 MSan/fuzz and full CI for #4, #5, #6, #10 and #12.
 6. Keep production activation and launch separate from code readiness; final derived genesis commitment and launch approval remain explicit gates.
+
+
+### PR #28 evidence-validator hardening — 29 November 2026, 15:11 UTC
+
+- Updated exact head: 5b541058d7dbe3affe987b146bc38c0546905c2c; 7 commits ahead / 0 behind master.
+- Validator now requires canonical HTTPS GitHub Actions run URLs on github.com and an integer schema version; hardening tests cover malformed authority, external hosts, non-run paths and float versions.
+- Full CI 46276812841: all 25 jobs queued. Focused evidence-validator workflow 46276812908: one job queued. No test pass is claimed.
+- Scope boundary: the validator checks the ledger and declared evidence fields offline. It does not remotely verify the GitHub run, commit or logs; a reviewer must inspect those external sources.
+- PR #27 full CI 46272515586: 3 successful, 5 in progress, 19 queued, no failures or cancellations at the latest job inspection. Its focused M1 and core-chain workflows remain passed.
