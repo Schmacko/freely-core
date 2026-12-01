@@ -1164,3 +1164,17 @@ Detailed report: [ENGINEERING-UPDATE-2026-11-29-1506-UTC.md](ENGINEERING-UPDATE-
 - Full CI 46276812841: all 25 jobs queued. Focused evidence-validator workflow 46276812908: one job queued. No test pass is claimed.
 - Scope boundary: the validator checks the ledger and declared evidence fields offline. It does not remotely verify the GitHub run, commit or logs; a reviewer must inspect those external sources.
 - PR #27 full CI 46272515586: 3 successful, 5 in progress, 19 queued, no failures or cancellations at the latest job inspection. Its focused M1 and core-chain workflows remain passed.
+
+
+## Authoritative live refresh — 1 December 2026, 13:48 UTC
+
+The detailed current report is [ENGINEERING-UPDATE-2026-12-01-1348-UTC.md](ENGINEERING-UPDATE-2026-12-01-1348-UTC.md). It supersedes earlier snapshots where CI states changed.
+
+- PR #30 adds a two-node transaction-relay/RBF-replacement functional test on exact head `8a591054c5cfde5754a4061f93dbbe2835ed1a14`. Full CI `46661076861`: 1 successful, 19 in progress, 7 queued; no pass claimed.
+- PR #29's CI failure exposed an invalid `getmempoolentry()["txid"]` assertion in an intermediate commit and an incorrect expectation that an opt-in-RBF transaction must be rejected. PR #30 is the corrected snapshot replacement; #29 remains open only for audit traceability.
+- PR #28 full CI `46276812841` failed 7 of 27 jobs (20 success); its focused evidence-validator workflow `46276812908` passed. Logs identify executable mode, Windows trailing-period checkout, CMake 4.5 ancestor replay and macOS compiler/configuration issues.
+- PR #27 full CI `46272515586` has 27 success and 2 cancelled (Alpine, MSan/fuzz); focused M1 and core-chain workflows passed. GitHub rejected the cancelled-job retry with 403 because it considered the workflow run active.
+- PR #26, #25, #22 and #18 now each have verified full CI 29/29 on their recorded exact heads. This does not resolve the stale #17/#11 selector dependency or authorize merge.
+- PR #4, #5, #10 and #12 full-CI retries are queued. PR #6 remains blocked by ancestor-replay history conflict. PR #8, #24 and #29 are superseded by #27, #25 and #30 respectively.
+- Current refs: 49 `freely/*` branches in the implementation repository; 29 scored and 20 unscored. Active scored PR-branch mean is 85.8% (16); all scored feature-branch mean is approximately 90.4% (29). Weighted project estimate remains 69.05%.
+- No unresolved inline review threads were returned for the inspected implementation PRs. No PR was merged; production startup remains fail-closed and no network was launched.
