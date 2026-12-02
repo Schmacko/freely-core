@@ -151,3 +151,15 @@ The 70% weighted project milestone has not been reached. No completion increase 
 5. Revalidate #18 after #17; keep #24 and #8 out of the integration path.
 6. Reconcile PR #6 ancestor replay through a clean snapshot if needed; do not retry its deterministic merge conflict.
 7. Keep all production identity and launch gates closed pending explicit authorization.
+
+
+## Post-report implementation update — 2 December 2026, 13:34 UTC
+
+A further test-only commit was added to PR #32 after the report was first written:
+
+- Commit/current head: `1a13c19558819d44d502589ba149d27add91f6b5`.
+- Branch comparison: 20 commits ahead, 0 behind `freely/upstream-v32.1`.
+- Added `invalid_chain_type_enum_is_rejected` to `src/test/chaintype_tests.cpp`. It verifies `ChainTypeToString`, `CreateBaseChainParams` and `CreateChainParams` throw `std::invalid_argument` for invalid enum values, including release-build behavior where assertions may be compiled out.
+- PR #32 remains open draft and mergeable. Its previous `cd28bc4...` runs do not validate this new test.
+- New exact-head workflows: M1 consensus 46892848307 (queued), core-chain 46892848327 (pending), offline wallet 46892848278 (pending), private-node security 46892848384 (pending), full CI 46892848415 (pending).
+- No C++ or functional-test pass is claimed on the new exact head.
