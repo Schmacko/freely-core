@@ -1200,3 +1200,17 @@ The detailed report is [ENGINEERING-UPDATE-2026-12-02-1315-UTC.md](ENGINEERING-U
 - Added `invalid_chain_type_enum_is_rejected`, covering explicit exception handling in `ChainTypeToString`, `CreateBaseChainParams` and `CreateChainParams` for invalid enum values.
 - Fresh exact-head M1 46892848307 is queued; core-chain 46892848327, offline wallet 46892848278, private-node security 46892848384 and full CI 46892848415 are pending.
 - Earlier `cd28bc4...` CI does not validate the added regression test. No new-head C++/functional pass or merge is claimed.
+
+
+## Authoritative live refresh — 2 December 2026, 13:52 UTC
+
+The detailed report is [ENGINEERING-UPDATE-2026-12-02-1352-UTC.md](ENGINEERING-UPDATE-2026-12-02-1352-UTC.md). It supersedes earlier snapshots for the exact heads and CI states listed.
+
+- PR #32 exact head is now `652b38f9378e22cd6dd14f53d18887d25dbd3f7e`, 21 commits ahead and 0 behind `freely/upstream-v32.1`. Its chain-type test now derives the FREELY message magic from `CChainParams::FreelyCandidate()->MessageStart()`, catching drift between candidate parameters and `GetNetworkForMagic`. Fresh M1, core-chain, offline-wallet, private-node-security and full-CI runs (46895839539, 46895839411, 46895840041, 46895839558 and 46895839388) are queued; no new-head C++ or functional pass is claimed.
+- Created PR #33, branch `freely/ci-portability-master-20261202`, exact head `4a42b9e5b16960bcc56413b40a35b4a702b4a043`, 2 ahead and 0 behind `master`. It applies the CMake 4.5 non-target-directive compatibility flag only on CMake 4.5+, keeps other developer warnings fatal, copies the PR-head helper for ancestor replay, and moves Windows checkouts to a path without the repository's trailing period. Full CI 46895358609 has 25 queued jobs; no pass is claimed.
+- PR #28 exact head `be492a4b21a97b37f221c4ee2299613a58931b46`: focused evidence validator 46891019637 passed; full CI 46891019692 has a lint pass, two Windows checkout failures and an ancestor-replay CMake 4.5 failure. PR #33 is the independent fix candidate; #28 must be rerun after #33 is merged.
+- PR #6 full CI 46151958684 fails ancestor replay because commit `c639e73` conflicts with the already-merged CMake compatibility changes in `.github/ci-test-each-commit-exec.py`, `.github/workflows/ci.yml` and `ci/test/03_test_script.sh`. Focused M1 46151958664 and retarget 46151958757 passed. A clean snapshot is required; no merge.
+- PR #10 focused network preflight passed; its full CI remains in progress. PR #21's focused chain, wallet and security workflows passed, but full CI remains incomplete with a cancelled macOS native job, queued macOS-fuzz retry and skipped ancestor replay.
+- Reviewed open implementation PRs #4–#12, #17–#18, #21, #24, #28, #32 and #33 for inline review threads; none were returned. GitHub reports the inspected open PRs mergeable, but this does not override pending or failed CI.
+- Active scored branch mean is 87.1% (13), up from 86.8% (12) after adding PR #33 at 90%. All scored feature-branch mean is 90.4% (30), up from 90.4% (29). Raw implementation inventory is 52 FREELY refs: 30 scored, 22 unscored.
+- Weighted project estimate remains 69.05%. No PR was merged. Production startup remains fail-closed; no production identity activation, network launch, mining deployment or public exposure occurred.
