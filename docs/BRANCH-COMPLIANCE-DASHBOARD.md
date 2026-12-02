@@ -1192,3 +1192,11 @@ The detailed report is [ENGINEERING-UPDATE-2026-12-02-1315-UTC.md](ENGINEERING-U
 - All 13 open implementation PRs reported mergeable status and no unresolved inline review threads or submitted review objects. This does not satisfy the merge gate.
 - Current inventory: 51 `freely/*` refs in the implementation repository, 29 scored and 22 unscored. Active scored PR-branch mean is 86.8% (12); all scored feature-branch mean is approximately 91.0% (29). The active denominator fell from 16 because #22, #25, #26, #27 and #30 closed unmerged; #32 was added. Superseded #8 and #24 remain excluded. The all-scored mean carries forward the previous 90.4% (29), replacing #30's 70% with #32's 88%.
 - Weighted project estimate remains 69.05%. No PR was merged. Production startup remains fail-closed; no network launch, mining deployment or public exposure occurred.
+
+
+## Exact-head update — PR #32, 2 December 2026, 13:34 UTC
+
+- PR #32 advanced to `1a13c19558819d44d502589ba149d27add91f6b5` (20 ahead, 0 behind `freely/upstream-v32.1`).
+- Added `invalid_chain_type_enum_is_rejected`, covering explicit exception handling in `ChainTypeToString`, `CreateBaseChainParams` and `CreateChainParams` for invalid enum values.
+- Fresh exact-head M1 46892848307 is queued; core-chain 46892848327, offline wallet 46892848278, private-node security 46892848384 and full CI 46892848415 are pending.
+- Earlier `cd28bc4...` CI does not validate the added regression test. No new-head C++/functional pass or merge is claimed.
