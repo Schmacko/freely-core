@@ -1214,3 +1214,14 @@ The detailed report is [ENGINEERING-UPDATE-2026-12-02-1352-UTC.md](ENGINEERING-U
 - Reviewed open implementation PRs #4–#12, #17–#18, #21, #24, #28, #32 and #33 for inline review threads; none were returned. GitHub reports the inspected open PRs mergeable, but this does not override pending or failed CI.
 - Active scored branch mean is 87.1% (13), up from 86.8% (12) after adding PR #33 at 90%. All scored feature-branch mean is 90.4% (30), up from 90.4% (29). Raw implementation inventory is 52 FREELY refs: 30 scored, 22 unscored.
 - Weighted project estimate remains 69.05%. No PR was merged. Production startup remains fail-closed; no production identity activation, network launch, mining deployment or public exposure occurred.
+
+
+### CI pulse refresh — 2 December 2026, 13:55 UTC
+
+- PR #32 exact head `652b38f9378e22cd6dd14f53d18887d25dbd3f7e`: M1, core-chain, offline-wallet, private-node-security and full-CI workflows are all queued. No current-head C++ or functional pass.
+- PR #33 exact head `4a42b9e5b16960bcc56413b40a35b4a702b4a043`: full CI 46895358609 has 24 queued jobs and FreeBSD Cross in progress, no failures reported.
+- PR #28 exact head `be492a4b21a97b37f221c4ee2299613a58931b46`: full CI 46891019692 has 2 successes, 3 failures (two Windows checkout path failures and CMake 4.5 ancestor replay), 4 in progress and 17 queued; focused validator passed.
+- PR #10 exact head `e92a5306c791e6029ab49f2f53d1acf8c577aef4`: 28 full-CI jobs passed; ancestor replay remains in progress; focused preflight passed.
+- PR #4 exact head `e0c3522419bf7905dd802f350d8270660ae4e82d`: 28 successful, fuzzer job in progress. PR #5 exact head `f5ad94f7bdb177968fba20ccdf022d751bca879c`: 28 successful, MSan/fuzz in progress.
+- PR #21 exact head `8423e716103ca6e64373f97e4763e8c62f447d71`: 26 successes, macOS native cancelled, ancestor replay skipped, macOS-fuzz retry queued; its three focused workflows passed.
+- These are job-level pulses; queued, running, skipped and cancelled jobs are not passes. No PR merge or production activation occurred.
