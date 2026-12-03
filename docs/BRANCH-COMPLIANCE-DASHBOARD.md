@@ -1225,3 +1225,62 @@ The detailed report is [ENGINEERING-UPDATE-2026-12-02-1352-UTC.md](ENGINEERING-U
 - PR #4 exact head `e0c3522419bf7905dd802f350d8270660ae4e82d`: 28 successful, fuzzer job in progress. PR #5 exact head `f5ad94f7bdb177968fba20ccdf022d751bca879c`: 28 successful, MSan/fuzz in progress.
 - PR #21 exact head `8423e716103ca6e64373f97e4763e8c62f447d71`: 26 successes, macOS native cancelled, ancestor replay skipped, macOS-fuzz retry queued; its three focused workflows passed.
 - These are job-level pulses; queued, running, skipped and cancelled jobs are not passes. No PR merge or production activation occurred.
+
+
+## Live engineering refresh — 3 December 2026, 13:24 UTC
+
+### Repository references
+- `Schmacko/freely-core` default branch: `main` (head previously verified in this cycle: `710c05b84f7551d00b1316eedb6d11ca077e7f1f`).
+- `Schmacko/freely-bitcoin-core.` default branch: `master` (head previously verified: `498b598cf27317b7306a859ce82b0571a0f9e348`).
+- FREELY integration base remains `freely/upstream-v32.1`; it is not the default branch.
+
+### Current open implementation PR inventory
+
+| PR | Branch / workstream | Exact head | State |
+|---:|---|---|---|
+| #4 | `freely/pow-difficulty-audit` | `e0c3522419bf7905dd802f350d8270660ae4e82d` | Open draft |
+| #5 | `freely/retarget-policy` | `f5ad94f7bdb177968fba20ccdf022d751bca879c` | Open draft |
+| #6 | `freely/retarget-test-vectors` | `00c6afec352aa1c3460432a28404391b48cce6d7` | Open draft; ancestor replay failed |
+| #8 | `freely/core-chain-implementation` | `2707d09686003dcc1eb78d9644fd853a0a388dae` | Open draft; superseded |
+| #10 | `freely/network-safety-preflight` | `e92a5306c791e6029ab49f2f53d1acf8c577aef4` | Open draft |
+| #11 | `freely/wallet-node-readiness` | `86aeb0676c3bfd81fb896177cf3baedf0a558cad` | Open draft; older selector base |
+| #12 | `freely/reconciled-docs` | `cd47630fb268082cb450bc996a72983c3bc6dc4b` | Open draft |
+| #17 | `freely/genesis-and-network-code` | `8a567e0f11a3405d62f52b4b3a7c89869f1d5ec3` | Open draft; older selector base |
+| #18 | `freely/genesis-miner-implementation` | `8e81ea9fbf9c0b079bad1d14e8383cd36a4912b5` | Open draft; depends on #17 |
+| #21 | `freely/private-node-startup` | `8423e716103ca6e64373f97e4763e8c62f447d71` | Open draft; alternative lineage |
+| #24 | `freely/private-node-integration-20261124` | `56a0012480c5014c9cd77f764bb6f53c80bcccef` | Open draft; superseded |
+| #28 | `freely/production-readiness-evidence-validator-20261129` | `be492a4b21a97b37f221c4ee2299613a58931b46` | Open draft; full CI failures |
+| #32 | `freely/private-network-integration-20261201` | `652b38f9378e22cd6dd14f53d18887d25dbd3f7e` | Open draft; focused tests passed, full CI incomplete |
+| #33 | `freely/ci-portability-master-20261202` | `4a42b9e5b16960bcc56413b40a35b4a702b4a043` | Open draft against master; two CI jobs cancelled |
+
+PR #22 is closed unmerged; PR #30 is closed unmerged. PR #23 remains the CMake compatibility integration merged into the dedicated FREELY integration branch, not into default master. PR #1 remains the earlier integration-baseline merge; neither fact implies that FREELY is merged into default master.
+
+### Exact-head validation — 3 December
+
+- PR #32 focused M1 [46895839539](https://github.com/Schmacko/freely-bitcoin-core./actions/runs/46895839539): success.
+- PR #32 focused core-chain [46895839411](https://github.com/Schmacko/freely-bitcoin-core./actions/runs/46895839411): success.
+- PR #32 offline wallet [46895840041](https://github.com/Schmacko/freely-bitcoin-core./actions/runs/46895840041): success.
+- PR #32 private-node security [46895839558](https://github.com/Schmacko/freely-bitcoin-core./actions/runs/46895839558): success.
+- PR #32 full CI [46895839388](https://github.com/Schmacko/freely-bitcoin-core./actions/runs/46895839388): 26 success, 3 cancelled; retry accepted for fuzzer/address/undefined/integer, macOS native-fuzz and MSan/fuzz retries were rejected while the workflow remained active. Not a full pass.
+- PR #33 full CI [46895358609](https://github.com/Schmacko/freely-bitcoin-core./actions/runs/46895358609): 25 success, 2 cancelled (macOS native and MSan/fuzz). macOS native retry accepted; MSan/fuzz retry rejected while the run was active. Not a full pass.
+- PR #28 full CI [46891019692](https://github.com/Schmacko/freely-bitcoin-core./actions/runs/46891019692): 20 success, 5 failures, 2 cancelled. Job logs confirm the two Windows checkout failures caused by the repository's trailing-period path; ancestor replay also failed. PR #33 targets these CI portability defects but has not yet passed its own full matrix.
+- PR #28 focused evidence validator [46891019637](https://github.com/Schmacko/freely-bitcoin-core./actions/runs/46891019637): success; does not supersede full CI failures.
+
+PR #32 and #33 have no inline review threads or submitted reviews returned by the current review queries. Their full diffs were inspected. Both remain drafts. No merge is permitted while cancelled jobs remain.
+
+### Scope estimates and baselines
+
+- Weighted project estimate remains **69.05%**, unchanged from 2 December. Phase estimates: foundation 100%, consensus specification 92%, network architecture 88%, core implementation 66%, testing 53%, wallet/node readiness 45%, mining 90%, security 75%, testnet 10%, production readiness 0%, using weights 5/15/10/25/15/10/5/10/5/5 respectively.
+- Active scored branch mean remains **87.1% (13)**, with PR #2 coordination counted and superseded PR #8/#24 excluded; PR #21 remains included as a retained alternative for continuity.
+- All scored feature-branch mean remains **90.4% (30)**; raw implementation refs are 52, of which 30 are scored and 22 retained/unscored. No denominator change from the 2 December baseline.
+- These are scope estimates, not build, test, merge or production-readiness measures.
+
+### Current blockers and next steps
+
+1. Let the accepted PR #32 fuzzer and PR #33 macOS retries finish; retry the remaining cancelled MSan/fuzz and macOS-native-fuzz jobs after the workflow runs reach terminal states.
+2. Require all relevant full-CI jobs and focused workflows to pass on the exact PR heads before merging either branch.
+3. Once PR #33 passes, merge only its CI-only changes into `master` if full diff review and all required checks remain clean; then rerun PR #28 on its exact updated head.
+4. Reconcile the older #11/#17 selector dependencies with the current private-network integration before downstream merges.
+5. Rebuild the #6 retarget snapshot on the updated CI baseline to avoid its historical ancestor-replay conflict.
+
+Production startup remains fail-closed. No genesis identity activation, DNS seeds, public testnet/mainnet launch, mining deployment, paid infrastructure or public exposure is authorized.
