@@ -113,3 +113,12 @@ The estimate remains unchanged because no new C++ implementation commit or compl
 FREELY remains an independent Bitcoin Core v32.1-derived UTXO SHA-256d proof-of-work chain. Approved monetary policy remains 8 decimals, 50 FLY initial subsidy, 210,000-block halving, 600-second spacing and 2,016-block difficulty adjustment; scheduled issuance is 20,999,999.9769 FLY. No premine, founder allocation or ICO. No inherited Bitcoin hashpower/security is implied.
 
 Normal production startup remains fail-closed. No production genesis identity activation, DNS seeds, public testnet/mainnet launch, mining deployment, paid infrastructure, deployment or public exposure occurred.
+
+
+## CI retry addendum — 4 December 2026, 14:04 UTC
+
+PR #33's MSan/fuzz retry (job 145097651593) failed before compilation or tests because Docker's request to `mirror.gcr.io` for Ubuntu 26.04 returned HTTP 429 Too Many Requests; the log identifies an Artifact Registry per-minute quota exceeded. This is an infrastructure failure, not a C++ build or test failure. GitHub accepted another MSan rerun, now in progress as job 145099467160. The cancelled macOS native job remains cancelled; its retry was rejected with HTTP 403 while the MSan rerun made the workflow active.
+
+PR #32 remains at 27 successful full-CI jobs, MSan/fuzz in progress (job 145088568308), macOS native/fuzz cancelled (job 145088632768). No retry is possible until its active job completes.
+
+No new source code or consensus change. No full-matrix pass and no merge. Current weighted project estimate remains 69.05%. Dashboard addendum commit: `fabd6e10e65f9243c2398de1db43e7f46ff4f2ae`.
