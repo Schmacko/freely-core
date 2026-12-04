@@ -1361,3 +1361,11 @@ The estimate remains unchanged because no new C++ implementation commit or compl
 - Reconcile #11 and #17 onto the consolidated selector/integration line before dependent wallet/genesis merges; #18 remains dependent on #17.
 
 Approved FREELY monetary policy remains 8 decimals, 50 FLY initial subsidy, 210,000-block halving, 600-second spacing and 2,016-block difficulty adjustment; scheduled issuance is 20,999,999.9769 FLY. No premine, founder allocation or ICO. No inherited Bitcoin hashpower/security is implied. Normal production startup remains fail-closed. No genesis identity activation, DNS seeds, public testnet/mainnet launch, mining deployment, paid infrastructure, deployment or public exposure occurred.
+
+
+### CI infrastructure addendum — 4 December 2026, 14:04 UTC
+
+- PR #33 MSan/fuzz replacement job 145097651593 failed before compilation/tests because Docker's request to `mirror.gcr.io` for Ubuntu 26.04 returned HTTP 429 Too Many Requests; the log identifies an Artifact Registry per-minute quota exceeded. Classify as infrastructure failure, not a source/test failure.
+- GitHub accepted a further rerun of the MSan job; it is pending and is not a pass. A retry of the cancelled macOS native job was rejected with HTTP 403 because the workflow run became active again. Retry macOS after the MSan attempt reaches a terminal state.
+- PR #32 remains 27 successful, MSan/fuzz in progress, macOS native/fuzz cancelled; no retry possible while its workflow is active.
+- No code or consensus change. No merge. Weighted estimate remains 69.05%.
